@@ -1,0 +1,6 @@
+[
+  { "region": "NL", "question": "What is the membership fee in Northland?", "must_include": ["120"], "must_cite": "northland" },
+  { "region": "EV", "question": "What is the Eastvale membership fee?", "must_include": ["credits"], "must_cite": "eastvale" },
+  { "region": "SP", "question": "When is the annual safety form due?", "must_include": ["April 15"], "must_cite": "southport" },
+  { "region": "WX", "question": "What is the membership fee in Westmark?", "expect_refusal": true }
+]

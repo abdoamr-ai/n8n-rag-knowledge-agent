@@ -1,0 +1,11 @@
+[
+  { "region": "NL", "question": "What is the membership fee in Northland?", "expect_heading": "Fees" },
+  { "region": "NL", "question": "When does membership renew and what is the late penalty?", "expect_heading": "Renewal" },
+  { "region": "NL", "question": "What must guests wear?", "expect_heading": "Guest rules" },
+  { "region": "EV", "question": "Do I need to attend an induction session?", "expect_heading": "Joining steps" },
+  { "region": "EV", "question": "How much does it cost to join?", "expect_heading": "Fees" },
+  { "region": "EV", "question": "How often does the membership renew?", "expect_heading": "Renewal" },
+  { "region": "SP", "question": "Can I apply online?", "expect_heading": "Overview" },
+  { "region": "SP", "question": "When is the annual safety form due?", "expect_heading": "Renewal" },
+  { "region": "SP", "question": "Which restricted items need approval?", "expect_heading": "Guest rules" }
+]
