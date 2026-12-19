@@ -67,3 +67,25 @@ also require it to:
 In this repository: [db/schema.sql](../db/schema.sql) (kb_retrieve) and
 [src/agent.js](../src/agent.js), which implements search; the other modes are described
 from production.
+
+## Chunking by headings
+
+[src/chunk.js](../src/chunk.js) cuts a document by its headings instead of by length. Each
+chunk is one section, carries its breadcrumb (document, section, subsection) inside the
+embedded text, and a subsection also carries its parent section's introduction. Keys come
+from the heading path, so inserting or reordering sections renames nothing else. Long
+sections split at paragraph, then sentence, then word boundaries.
+
+## Search filtered by case facts
+
+[src/scope.js](../src/scope.js) turns confirmed facts (a country, a path) into a scope.
+Exact rules, such as which office serves a country, are looked up as data rather than
+searched. Passages tagged for another office or path are filtered out; untagged passages
+stay eligible, so general guidance is never hidden.
+
+## Measuring retrieval
+
+[src/retrieval-metrics.js](../src/retrieval-metrics.js) scores a golden question set:
+Recall@k (the share of questions whose expected section is in the top k) and MRR (the
+average of 1 / rank of the first right section). Questions may accept more than one
+section. The release gate reports hit@3, which is Recall@3, and MRR on every candidate.

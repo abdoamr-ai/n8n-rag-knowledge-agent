@@ -45,6 +45,8 @@ flowchart TB
 | Answers could mix rules from different categories. | Every search is locked to one category inside one published version; a test proves no other category's text can come back. |
 | The model could be steered by text inside a document, or invent sources. | The model only chooses the category and the question. The SQL, the published version and the source links are fixed by the system. |
 | Exact terms (names, codes) and paraphrased questions need different search methods. | Keyword and vector search run side by side and are merged with reciprocal-rank fusion. |
+| Fixed-size chunks split a rule from its condition and lost the heading context. | Chunks follow headings, carry their section path and parent introduction, and keep stable keys; search is filtered by facts from the case, with exact rules looked up as data. |
+| Retrieval quality was a feeling, not a number. | A golden question set reports Recall@k and MRR on every release candidate. |
 | Re-embedding everything on every edit was slow and costly. | Change detection embeds only text that actually changed; unchanged updates cost nothing. |
 | Nobody knew whether answers stayed correct after launch. | Every answer is saved with its evidence and scored: code checks first, then an LLM judge, then human review. |
 
@@ -57,7 +59,7 @@ PostgreSQL full-text search · Next.js editor · Slack · Railway
 
 ```bash
 npm install
-npm test        # 12 tests
+npm test        # 17 tests
 npm run demo    # submit, gate, publish, answer, evaluate, update, roll back
 ```
 

@@ -60,7 +60,7 @@ export async function checkRetrieval(db, candidateId, cases, { minHitAt3 = 0.85 
   const hitAt3 = hits / cases.length;
   const summary = {
     cases: cases.length,
-    hit_at_3: +hitAt3.toFixed(3),
+    hit_at_3: +hitAt3.toFixed(3), // Recall@3: one expected section per question
     mrr: +(rr / cases.length).toFixed(3),
     misses,
     leaks,
