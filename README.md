@@ -2,10 +2,12 @@
 
 ## The problem
 
-Staff needed fast, correct answers from a large set of internal procedures that changed
-often and differed by category (for example by location or topic). A wrong answer meant
-a wrong action on a customer's case, so the agent had to answer only from published,
-reviewed text, never mix categories, cite its source, and be measurably checked.
+Customer-facing AI agents, and the staff working alongside them, needed fast, correct
+answers from a large set of procedures that changed often and differed by category (for
+example by location or topic). A wrong answer meant a wrong action on a customer's case,
+so the knowledge base had to answer only from published, reviewed text, never mix
+categories, cite its source, and be measurably checked. In production, the customer-facing
+agents look answers up in it while handling real customer cases.
 
 I built the production system on n8n, PostgreSQL with pgvector and OpenAI models, fed by
 a knowledge editor in the operations app I built. This repository is a **rebuilt,
